@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Queen ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #fff9f6;
+            background-image: radial-gradient(#fcf3ed 1.5px, transparent 1.5px), radial-gradient(#fcf3ed 1.5px, #fff9f6 1.5px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            font-family: 'Playfair Display', Georgia, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 410px;
+            height: 85vh;
+            max-height: 780px;
+            background: #fdfbf7;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(184, 59, 94, 0.12);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #f6e6dc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96) translateY(10px);
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 25px 35px 25px;
+            text-align: center;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1) translateY(0);
+        }
+
+        .header-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            color: #b83b5e;
+            margin-top: 10px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .message-text {
+            font-size: 19px;
+            color: #4a342c;
+            line-height: 1.6;
+            margin: 20px 0;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .footer-quote {
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            color: #b83b5e;
+            line-height: 1.4;
+            margin: 15px 0;
+        }
+
+        /* Cover envelope styling */
+        .envelope-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: auto 0;
+        }
+
+        .envelope {
+            width: 250px;
+            height: 170px;
+            background: #f7eed7;
+            border-radius: 12px;
+            border: 2px solid #dfd0ae;
+            box-shadow: 0 8px 25px rgba(184, 59, 94, 0.08);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 85px;
+            background: linear-gradient(145deg, transparent 50%, #f1e4c8 50%), linear-gradient(215deg, transparent 50%, #f1e4c8 50%);
+            background-size: 50% 100%;
+            background-position: left, right;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .heart-seal {
+            width: 60px;
+            height: 60px;
+            background: #d63447;
+            position: relative;
+            transform: rotate(-45deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(214, 52, 71, 0.4);
+            animation: pulse 1.6s infinite;
+            z-index: 2;
+        }
+
+        .heart-seal::before,
+        .heart-seal::after {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: #d63447;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart-seal::before { top: -30px; left: 0; }
+        .heart-seal::after { top: 0; left: 30px; }
+
+        .heart-text {
+            transform: rotate(45deg);
+            color: white;
+            font-family: 'Great Vibes', cursive;
+            font-size: 26px;
+            z-index: 5;
+            position: absolute;
+            font-weight: bold;
+        }
+
+        .instruction {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
+            color: #8c7365;
+            letter-spacing: 1px;
+            margin-top: 25px;
+            animation: bounceUpDown 2s infinite;
+        }
+
+        .art-icon {
+            font-size: 65px;
+            margin: 20px 0;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+        }
+
+        .photo-collage {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 6px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            border: 1px solid #f1e6df;
+            text-align: center;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 105px;
+            background: #fbf6f0;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            color: #b83b5e;
+            font-weight: 600;
+        }
+
+        .photo-placeholder span {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .photo-label {
+            font-size: 11px;
+            color: #7d6557;
+            margin-top: 5px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            background: #fff0f3;
+            border: 1px solid #f9d6dc;
+            border-radius: 50px;
+            padding: 10px 22px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #b83b5e;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(184, 59, 94, 0.06);
+            align-self: flex-end;
+            margin-top: auto;
+        }
+
+        .nav-btn:hover {
+            background: #b83b5e;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .decor {
+            color: #e5989b;
+            font-size: 15px;
+            margin: 5px 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.08); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        @keyframes bounceUpDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <!-- PAGE 1: Cover -->
+    <div class="page active" id="page1">
+        <div class="header-title">to my queen ❤️</div>
+        <div class="envelope-wrapper" onclick="goToPage(2)">
+            <div class="envelope">
+                <div class="heart-seal">
+                    <span class="heart-text">hii</span>
+                </div>
+            </div>
+            <div class="instruction">✨ (click the heart to open) ✨</div>
+        </div>
+        <div class="decor">🌸 • ─── 💖 ─── • 🌸</div>
+    </div>
+
+    <!-- PAGE 2: Sunflower -->
+    <div class="page" id="page2">
+        <div class="decor">✨ 🌻 ✨</div>
+        <p class="message-text">“hey i know being perfect is very difficult but you handle it with so much grace…”</p>
+        <div class="art-icon">🌻</div>
+        <button class="nav-btn" onclick="goToPage(3)">Next page 🌻 →</button>
+    </div>
+
+    <!-- PAGE 3: Deep Eyes -->
+    <div class="page" id="page3">
+        <div class="decor">✨ 👀 ✨</div>
+        <p class="message-text">“even in the crowd of millions i will still be attracted towards your beautiful deep eyes”</p>
+        <div class="art-icon">👁️✨👁️</div>
+        <button class="nav-btn" onclick="goToPage(4)">Next page ❤️ →</button>
+    </div>
+
+    <!-- PAGE 4: Rose & Smile -->
+    <div class="page" id="page4">
+        <div class="decor">✨ 🌹 ✨</div>
+        <p class="message-text">“a cute smile that make my everyday special and a presence that makes me stand strong”</p>
+        <div class="art-icon">🌹</div>
+        <button class="nav-btn" onclick="goToPage(5)">Next page 🧸 →</button>
+    </div>
+
+    <!-- PAGE 5: Dream Unicorn & Garden -->
+    <div class="page" id="page5">
+        <div class="decor">✨ 🦄 🌻 🌹 ✨</div>
+        <p class="message-text">“you are my dream which i want to happen true…”</p>
+        <div class="art-icon">🦄🏡🌸</div>
+        <p style="font-size: 14px; color: #8c7365; font-style: italic;">A beautiful unicorn in a sunlit sunflower & rose garden</p>
+        <button class="nav-btn" onclick="goToPage(6)">Next page →</button>
+    </div>
+
+    <!-- PAGE 6: Photo Collage -->
+    <div class="page" id="page6">
+        <div class="decor">✨ 📸 ✨</div>
+        <p class="message-text" style="margin: 5px 0; font-size: 17px;">"Every little thing about you is art... you make the world so much more beautiful"</p>
+        <div class="photo-collage">
+            <div class="photo-card">
+                <div class="photo-placeholder"><span>👗</span>Red Dress</div>
+                <div class="photo-label">Pure Grace</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder"><span>💛</span>Yellow Top</div>
+                <div class="photo-label">Cute Smile</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder"><span>💙</span>Blue Pattern</div>
+                <div class="photo-label">Beautiful You</div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder"><span>💜</span>Saree Pose</div>
+                <div class="photo-label">My Queen</div>
+            </div>
+        </div>
+        <button class="nav-btn" onclick="goToPage(7)">Next page →</button>
+    </div>
+
+    <!-- PAGE 7: Bouquet -->
+    <div class="page" id="page7">
+        <div class="decor">✨ 💐 ✨</div>
+        <p class="message-text">“the only best choice of mine”<br>“I hope we never say good bye”</p>
+        <div class="art-icon">💐🌹✨</div>
+        <button class="nav-btn" onclick="goToPage(8)">Next page →</button>
+    </div>
+
+    <!-- PAGE 8: Ending Quote -->
+    <div class="page" id="page8">
+        <div class="decor">💖 ─── • ─── 💖</div>
+        <div class="footer-quote">
+            “in the whole world<br>there is no beautiful heart<br>like yours”
+        </div>
+        <div class="art-icon" style="font-size: 50px;">💌🔒✨</div>
+        <button class="nav-btn" onclick="goToPage(1)" style="align-self: center; background: #fff0f3; border-color: #f9d6dc;">
+            ❤️ Read Again
+        </button>
+    </div>
+</div>
+
+<script>
+    function goToPage(pageNum) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + pageNum).classList.add('active');
+    }
+</script>
+</body>
+</html>

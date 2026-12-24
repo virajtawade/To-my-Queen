@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Queen ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #efe6d8;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .stage {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            max-height: 820px;
+            position: relative;
+            overflow: hidden;
+            background: #fbf6ee;
+            box-shadow: 0 20px 50px rgba(62, 42, 30, 0.18);
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            padding: 36px 24px 68px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px) scale(0.985);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+            overflow-y: auto;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 27px;
+            font-weight: 600;
+            color: #2b211b;
+            margin-bottom: 14px;
+            letter-spacing: 0.2px;
+        }
+
+        .quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 22px;
+            line-height: 1.38;
+            color: #2d221c;
+            max-width: 330px;
+            margin: 4px auto 14px auto;
+        }
+
+        .art-box {
+            width: 100%;
+            max-width: 310px;
+            border-radius: 14px;
+            overflow: hidden;
+            margin: 6px auto 12px auto;
+            background: #fbf6ee;
+        }
+
+        .art-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Page 1: Cover */
+        .cover-wrap {
+            justify-content: center;
+            padding-bottom: 40px;
+        }
+
+        .queen-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 46px;
+            color: #2c211b;
+            margin-bottom: 22px;
+            line-height: 1.1;
+        }
+
+        .queen-heading .heart-emoji {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            vertical-align: middle;
+        }
+
+        .envelope-card {
+            width: 275px;
+            height: 185px;
+            background: #f6ebd7;
+            border: 1.5px solid #c9b28e;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 12px 26px rgba(68, 48, 32, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .envelope-card:active {
+            transform: scale(0.97);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .envelope-flap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .heart-btn {
+            position: relative;
+            z-index: 5;
+            width: 66px;
+            height: 60px;
+            background: #d83b3e;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: path("M33 58 C33 58 4 38 4 17 C4 7 12 1 20 1 C26 1 31 5 33 10 C35 5 40 1 46 1 C54 1 62 7 62 17 C62 38 33 58 33 58 Z");
+            box-shadow: 0 6px 14px rgba(175, 35, 38, 0.35);
+            animation: heartbeat 1.7s ease-in-out infinite;
+        }
+
+        .heart-btn span {
+            font-family: 'Great Vibes', cursive;
+            font-size: 27px;
+            color: #fff8f2;
+            transform: translateY(-2px);
+            line-height: 1;
+        }
+
+        .click-hint {
+            margin-top: 22px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #4a3a30;
+        }
+
+        /* Page 6: Collage */
+        .collage-grid {
+            position: relative;
+            width: 100%;
+            max-width: 335px;
+            height: 365px;
+            margin: 4px auto 10px auto;
+        }
+
+        .polaroid {
+            position: absolute;
+            width: 146px;
+            background: #ffffff;
+            padding: 6px 6px 14px 6px;
+            border-radius: 3px;
+            box-shadow: 0 8px 18px rgba(45, 32, 22, 0.14);
+            border: 1px solid #ece3d5;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 126px;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            border-radius: 1px;
+        }
+
+        .polaroid.p1 { top: 4px; left: 8px; transform: rotate(-7deg); z-index: 2; }
+        .polaroid.p2 { top: 12px; right: 6px; transform: rotate(6deg); z-index: 3; }
+        .polaroid.p3 { bottom: 26px; left: 10px; transform: rotate(-5deg); z-index: 4; }
+        .polaroid.p4 { bottom: 8px; right: 10px; transform: rotate(7deg); z-index: 5; }
+
+        .tape {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 44px;
+            height: 14px;
+            background: rgba(235, 214, 175, 0.78);
+            border-left: 1px dashed rgba(150, 120, 80, 0.25);
+            border-right: 1px dashed rgba(150, 120, 80, 0.25);
+        }
+
+        .collage-caption {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 18.5px;
+            line-height: 1.32;
+            color: #2d221c;
+            max-width: 320px;
+            margin-top: 2px;
+        }
+
+        /* Page 8: Final Quote */
+        .promise-wrap {
+            justify-content: center;
+            border: 10px solid transparent;
+            border-image: repeating-linear-gradient(45deg, #e7c6c2 0, #e7c6c2 12px, #fbf6ee 12px, #fbf6ee 24px) 15;
+        }
+
+        .promise-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 27px;
+            line-height: 1.35;
+            color: #261c17;
+            max-width: 315px;
+            margin: 12px auto 22px auto;
+        }
+
+        .sealed-badge {
+            width: 118px;
+            margin: 6px auto 18px auto;
+        }
+
+        .sealed-badge img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Bottom-right navigation button */
+        .next-corner-btn {
+            position: fixed;
+            bottom: 18px;
+            right: max(18px, calc(50% - 190px));
+            background: rgba(251, 246, 238, 0.94);
+            border: 1px solid #dfd0ba;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 16px;
+            color: #2e221b;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(55, 38, 25, 0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 20;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .next-corner-btn:active {
+            transform: scale(0.96);
+            background: #f4ead9;
+        }
+
+        .replay-btn {
+            position: static;
+            margin-top: 8px;
+            padding: 8px 18px;
+            font-size: 16px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+    </style>
+</head>
+<body>
+    <div class="stage">
+        <!-- 1. Cover -->
+        <section class="page cover-wrap active" id="page-1">
+            <div class="queen-heading">to my queen <span class="heart-emoji">❤️</span></div>
+            <div class="envelope-card" onclick="openPage(2)">
+                <div class="envelope-flap">
+                    <svg viewBox="0 0 275 185" preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="137.5" y2="105" stroke="#c5ad88" stroke-width="1.4" fill="none"/>
+                        <line x1="275" y1="0" x2="137.5" y2="105" stroke="#c5ad88" stroke-width="1.4" fill="none"/>
+                        <line x1="0" y1="185" x2="112" y2="92" stroke="#d5c09e" stroke-width="1.2" fill="none"/>
+                        <line x1="275" y1="185" x2="163" y2="92" stroke="#d5c09e" stroke-width="1.2" fill="none"/>
+                    </svg>
+                </div>
+                <button class="heart-btn" type="button" aria-label="Open letter">
+                    <span>hii</span>
+                </button>
+            </div>
+            <div class="click-hint">(click the heart to open)</div>
+        </section>
+
+        <!-- 2. The Letter & Sunflower -->
+        <section class="page" id="page-2">
+            <h2 class="page-title">The Letter</h2>
+            <div class="art-box">
+                <img src="art_sunflower_env.png" alt="Open envelope with sunflower">
+            </div>
+            <p class="quote">hey i know being perfect is very difficult but you handle it with so much grace...</p>
+            <button class="next-corner-btn" type="button" onclick="openPage(3)">next page 🌻 →</button>
+        </section>
+
+        <!-- 3. Deep Eyes -->
+        <section class="page" id="page-3">
+            <h2 class="page-title">Deep Eyes</h2>
+            <p class="quote">even in the crowd of millions i will still be attracted towards your beautiful deep eyes</p>
+            <div class="art-box">
+                <img src="art_eyes.png" alt="Beautiful deep eyes">
+            </div>
+            <button class="next-corner-btn" type="button" onclick="openPage(4)">next page ❤️ →</button>
+        </section>
+
+        <!-- 4. Your Smile & Presence -->
+        <section class="page" id="page-4">
+            <h2 class="page-title">Your Smile &amp; Presence</h2>
+            <p class="quote">a cute smile that make my everyday special and a presence that makes me stand strong</p>
+            <div class="art-box">
+                <img src="art_rose.png" alt="Beautiful rose">
+            </div>
+            <button class="next-corner-btn" type="button" onclick="openPage(5)">next page 🧸 →</button>
+        </section>
+
+        <!-- 5. Our Dream -->
+        <section class="page" id="page-5">
+            <h2 class="page-title">Our Dream</h2>
+            <p class="quote">you are my dream which i want to happen true</p>
+            <div class="art-box">
+                <img src="art_unicorn.png" alt="Unicorn in sunflower and rose garden">
+            </div>
+            <button class="next-corner-btn" type="button" onclick="openPage(6)">next page →</button>
+        </section>
+
+        <!-- 6. The Art of You -->
+        <section class="page" id="page-6">
+            <h2 class="page-title">The Art of You ✨</h2>
+            <div class="collage-grid">
+                <div class="polaroid p1">
+                    <div class="tape"></div>
+                    <img src="photo1.jpg" alt="Memory 1">
+                </div>
+                <div class="polaroid p2">
+                    <div class="tape"></div>
+                    <img src="photo2.jpg" alt="Memory 2">
+                </div>
+                <div class="polaroid p3">
+                    <div class="tape"></div>
+                    <img src="photo3.jpg" alt="Memory 3">
+                </div>
+                <div class="polaroid p4">
+                    <div class="tape"></div>
+                    <img src="photo4.jpg" alt="Memory 4">
+                </div>
+            </div>
+            <p class="collage-caption">every little thing about you is art... you make the world so much more beautiful...</p>
+            <button class="next-corner-btn" type="button" onclick="openPage(7)">next page →</button>
+        </section>
+
+        <!-- 7. The Best Choice -->
+        <section class="page" id="page-7">
+            <h2 class="page-title">The Best Choice</h2>
+            <p class="quote">the only best choice of mine<br>I hope we never say good bye</p>
+            <div class="art-box">
+                <img src="art_bouquet.png" alt="Bouquet of roses">
+            </div>
+            <button class="next-corner-btn" type="button" onclick="openPage(8)">next page →</button>
+        </section>
+
+        <!-- 8. The Promise -->
+        <section class="page promise-wrap" id="page-8">
+            <h2 class="page-title">The Promise</h2>
+            <p class="promise-quote">“in the whole world there is no beautiful heart like yours”</p>
+            <div class="sealed-badge">
+                <img src="art_sealed_env.png" alt="Forever and always envelope">
+            </div>
+            <button class="next-corner-btn replay-btn" type="button" onclick="openPage(1)">❤️ read again</button>
+        </section>
+    </div>
+
+    <script>
+        function openPage(num) {
+            document.querySelectorAll('.page').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            var target = document.getElementById('page-' + num);
+            if (target) {
+                target.classList.add('active');
+                target.scrollTop = 0;
+            }
+        }
+    </script>
+</body>
+</html>

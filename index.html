@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>To My Queen ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #e9decb;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 430px;
+            height: 100dvh;
+            max-height: 880px;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.55), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(235,220,195,0.45), transparent 60%),
+                #fbf6ee;
+            box-shadow: 0 22px 55px rgba(52, 35, 22, 0.22);
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            padding: 36px 24px 86px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px) scale(0.988);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            overflow-y: auto;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.55), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(235,220,195,0.45), transparent 60%),
+                #fbf6ee;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .page-heading {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 31px;
+            font-weight: 700;
+            color: #251b15;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+            line-height: 1.15;
+        }
+
+        .quote-copy {
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            font-weight: 500;
+            line-height: 1.38;
+            color: #2b2019;
+            max-width: 330px;
+            margin: 4px auto 16px auto;
+        }
+
+        .artwork-card {
+            width: 100%;
+            max-width: 300px;
+            margin: 6px auto 12px auto;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .artwork-card img,
+        .envelope-img-btn img,
+        .promise-env img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        /* Page 1: Cover */
+        .cover-page {
+            padding-bottom: 44px;
+        }
+
+        .cover-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 48px;
+            color: #261c16;
+            margin-bottom: 18px;
+            line-height: 1.1;
+        }
+
+        .cover-title .heart-icon {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 30px;
+            vertical-align: middle;
+        }
+
+        .envelope-img-btn {
+            width: 100%;
+            max-width: 315px;
+            margin: 4px auto 14px auto;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .envelope-img-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope-img-btn:active {
+            transform: scale(0.97);
+        }
+
+        .cover-caption {
+            margin-top: 12px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 21px;
+            color: #46372d;
+        }
+
+        /* Page 6: 5-Photo Scrapbook Collage (Tight face-centered framing) */
+        .collage-board {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 410px;
+            margin: 6px auto 12px auto;
+            flex-shrink: 0;
+        }
+
+        .collage-frame {
+            position: absolute;
+            width: 132px;
+            background: #ffffff;
+            padding: 5px 5px 14px 5px;
+            border-radius: 3px;
+            box-shadow: 0 8px 18px rgba(45, 32, 22, 0.16);
+            border: 1px solid #e9dfd0;
+            transition: transform 0.25s ease, z-index 0.1s;
+        }
+
+        .collage-frame:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            z-index: 20;
+        }
+
+        .collage-frame img {
+            width: 100%;
+            height: 122px;
+            object-fit: cover;
+            display: block;
+            border-radius: 1px;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        /* 5-Photo Positions matching the reference scrapbook layout */
+        .collage-frame.f1 { top: 4px; left: 8px; transform: rotate(-6deg); z-index: 2; }
+        .collage-frame.f2 { top: 12px; right: 8px; transform: rotate(5deg); z-index: 3; }
+        .collage-frame.f3 { top: 126px; left: 50%; margin-left: -64px; transform: rotate(-2deg); z-index: 6; width: 128px; }
+        .collage-frame.f4 { bottom: 20px; left: 8px; transform: rotate(-4deg); z-index: 4; }
+        .collage-frame.f5 { bottom: 14px; right: 8px; transform: rotate(6deg); z-index: 5; }
+
+        /* Tight face framing for each of the 5 photos so she is the main focus */
+        .collage-frame.f1 img { object-position: 50% 22%; } /* purple saree */
+        .collage-frame.f2 img { object-position: 62% 58%; } /* red outfit */
+        .collage-frame.f3 img { object-position: 50% 48%; } /* white shirt + red bouquet */
+        .collage-frame.f4 img { object-position: 52% 42%; } /* yellow top at cafe */
+        .collage-frame.f5 img { object-position: 52% 46%; } /* blue top at night */
+
+        .washi-tape {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 40px;
+            height: 13px;
+            background: rgba(235, 214, 175, 0.85);
+            border-left: 1px dashed rgba(145, 115, 75, 0.25);
+            border-right: 1px dashed rgba(145, 115, 75, 0.25);
+        }
+
+        .collage-note {
+            font-family: 'Dancing Script', cursive;
+            font-size: 21px;
+            line-height: 1.32;
+            color: #281e18;
+            max-width: 325px;
+            margin-top: 2px;
+        }
+
+        /* Page 8: Promise page */
+        .promise-page {
+            border: 12px solid transparent;
+            border-image: repeating-linear-gradient(45deg, #e7c6c2 0, #e7c6c2 11px, #fbf6ee 11px, #fbf6ee 22px) 16;
+            padding-bottom: 40px;
+        }
+
+        .promise-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 31px;
+            font-weight: 600;
+            line-height: 1.36;
+            color: #241a15;
+            max-width: 315px;
+            margin: 10px auto 20px auto;
+        }
+
+        .promise-env {
+            width: 175px;
+            margin: 4px auto 20px auto;
+        }
+
+        /* Bottom navigation bar on pages 2-7 */
+        .bottom-nav {
+            position: fixed;
+            bottom: max(18px, env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 36px);
+            max-width: 394px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        .nav-chip {
+            pointer-events: auto;
+            background: rgba(251, 246, 238, 0.96);
+            border: 1.2px solid #d7c5aa;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2a2019;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(55, 38, 25, 0.13);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-chip:active {
+            transform: scale(0.96);
+            background: #f3e8d6;
+        }
+
+        .end-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- Page 1: Cover -->
+        <section class="page cover-page active" id="page-1">
+            <div class="cover-title">to my queen <span class="heart-icon">❤️</span></div>
+            <div class="envelope-img-btn" onclick="goTo(2)" role="button" tabindex="0" aria-label="Click the heart to open">
+                <img src="p1_envelope.png" alt="Watercolor envelope with hii and red heart seal">
+            </div>
+            <div class="cover-caption">✨ (click the heart to open) ✨</div>
+        </section>
+
+        <!-- Page 2: The Letter -->
+        <section class="page" id="page-2">
+            <h2 class="page-heading">The Letter</h2>
+            <div class="artwork-card">
+                <img src="p2_letter_sunflower.png" alt="Open envelope with sunflower">
+            </div>
+            <p class="quote-copy">hey i know being perfect is very difficult but you handle it with so much grace...</p>
+        </section>
+
+        <!-- Page 3: Deep Eyes -->
+        <section class="page" id="page-3">
+            <h2 class="page-heading">Deep Eyes</h2>
+            <p class="quote-copy">even in the crowd of millions i will still be attracted towards your beautiful deep eyes</p>
+            <div class="artwork-card">
+                <img src="p3_eyes.png" alt="Deep eyes illustration">
+            </div>
+        </section>
+
+        <!-- Page 4: Your Smile & Presence -->
+        <section class="page" id="page-4">
+            <h2 class="page-heading">Your Smile &amp; Presence</h2>
+            <p class="quote-copy">a cute smile that make my everyday special and a presence that makes me stand strong</p>
+            <div class="artwork-card">
+                <img src="p4_rose.png" alt="Rose illustration">
+            </div>
+        </section>
+
+        <!-- Page 5: Dream -->
+        <section class="page" id="page-5">
+            <h2 class="page-heading">Dream</h2>
+            <p class="quote-copy">you are my dream which i want to happen true</p>
+            <div class="artwork-card">
+                <img src="p5_unicorn.png" alt="Unicorn in sunflower and rose garden">
+            </div>
+        </section>
+
+        <!-- Page 6: The Art of You (5 Photos) -->
+        <section class="page" id="page-6">
+            <h2 class="page-heading">The Art of You ✨</h2>
+            <div class="collage-board">
+                <div class="collage-frame f1">
+                    <div class="washi-tape"></div>
+                    <img src="mem5.jpg" alt="Memory 1">
+                </div>
+                <div class="collage-frame f2">
+                    <div class="washi-tape"></div>
+                    <img src="mem4.jpg" alt="Memory 2">
+                </div>
+                <div class="collage-frame f3">
+                    <div class="washi-tape"></div>
+                    <img src="mem3.jpg" alt="Memory 3">
+                </div>
+                <div class="collage-frame f4">
+                    <div class="washi-tape"></div>
+                    <img src="mem2.jpg" alt="Memory 4">
+                </div>
+                <div class="collage-frame f5">
+                    <div class="washi-tape"></div>
+                    <img src="mem1.jpg" alt="Memory 5">
+                </div>
+            </div>
+            <p class="collage-note">every little thing about you is art... you make the world so much more beautiful...</p>
+        </section>
+
+        <!-- Page 7: The Best Choice -->
+        <section class="page" id="page-7">
+            <h2 class="page-heading">The Best Choice</h2>
+            <p class="quote-copy">the only best choice of mine<br>I hope we never say good bye</p>
+            <div class="artwork-card">
+                <img src="p7_bouquet.png" alt="Bouquet illustration">
+            </div>
+        </section>
+
+        <!-- Page 8: The Promise -->
+        <section class="page promise-page" id="page-8">
+            <h2 class="page-heading">The Promise</h2>
+            <p class="promise-text">“in the whole world there is no beautiful heart like yours”</p>
+            <div class="promise-env">
+                <img src="p8_sealed_env.png" alt="Forever and always envelope">
+            </div>
+            <div class="end-controls">
+                <button class="nav-chip" type="button" onclick="goTo(1)">❤️ read again</button>
+            </div>
+        </section>
+
+        <!-- Back + Next bar for Pages 2 to 7 -->
+        <div class="bottom-nav" id="bottomNav" style="display: none;">
+            <button class="nav-chip" type="button" onclick="goBack()">← back</button>
+            <button class="nav-chip" id="nextChip" type="button" onclick="goNext()">next page →</button>
+        </div>
+    </div>
+
+    <script>
+        var activePage = 1;
+        var lastPage = 8;
+        var nextTextByPage = {
+            2: "next page 🌻 →",
+            3: "next page ❤️ →",
+            4: "next page 🧸 →",
+            5: "next page 🦄 →",
+            6: "next page 🎨 →",
+            7: "next page 💐 →"
+        };
+
+        function goTo(num) {
+            if (num < 1 || num > lastPage) return;
+            activePage = num;
+            document.querySelectorAll('.page').forEach(function (sec) {
+                sec.classList.remove('active');
+            });
+            var current = document.getElementById('page-' + num);
+            if (current) {
+                current.classList.add('active');
+                current.scrollTop = 0;
+            }
+
+            var bar = document.getElementById('bottomNav');
+            var nextBtn = document.getElementById('nextChip');
+
+            if (num === 1 || num === 8) {
+                bar.style.display = 'none';
+            } else {
+                bar.style.display = 'flex';
+                nextBtn.textContent = nextTextByPage[num] || "next page →";
+            }
+        }
+
+        function goNext() {
+            if (activePage < lastPage) {
+                goTo(activePage + 1);
+            }
+        }
+
+        function goBack() {
+            if (activePage > 1) {
+                goTo(activePage - 1);
+            }
+        }
+    </script>
+</body>
+</html>

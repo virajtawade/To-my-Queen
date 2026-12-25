@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>To My Queen ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #e9decb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 900px;
+      background: #fbf6ee;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(45, 30, 18, 0.25);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Invisible clickable hotspots placed directly over the artwork buttons */
+    .hotspot {
+      position: absolute;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    /* Slide 1: heart seal on the envelope */
+    .heart-hotspot {
+      left: 34%;
+      top: 48%;
+      width: 32%;
+      height: 18%;
+      border-radius: 50%;
+    }
+
+    /* Slides 2–7: ← back and next page → */
+    .back-hotspot {
+      left: 3%;
+      bottom: 2%;
+      width: 34%;
+      height: 9%;
+    }
+
+    .next-hotspot {
+      right: 3%;
+      bottom: 2%;
+      width: 42%;
+      height: 9%;
+    }
+
+    /* Slide 8: read again */
+    .restart-hotspot {
+      left: 25%;
+      bottom: 4%;
+      width: 50%;
+      height: 10%;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- Slide 1 -->
+    <section class="slide active" id="slide-1">
+      <img src="slide1.png" alt="To my queen" />
+      <button class="hotspot heart-hotspot" onclick="goTo(2)" aria-label="Click the heart to open"></button>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" id="slide-2">
+      <img src="slide2.png" alt="The Letter" />
+      <button class="hotspot back-hotspot" onclick="goTo(1)" aria-label="Back"></button>
+      <button class="hotspot next-hotspot" onclick="goTo(3)" aria-label="Next page"></button>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" id="slide-3">
+      <img src="slide3.png" alt="Deep Eyes" />
+      <button class="hotspot back-hotspot" onclick="goTo(2)" aria-label="Back"></button>
+      <button class="hotspot next-hotspot" onclick="goTo(4)" aria-label="Next page"></button>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" id="slide-4">
+      <img src="slide4.png" alt="Your Smile and Presence" />
+      <button class="hotspot back-hotspot" onclick="goTo(3)" aria-label="Back"></button>
+      <button class="hotspot next-hotspot" onclick="goTo(5)" aria-label="Next page"></button>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" id="slide-5">
+      <img src="slide5.png" alt="Dream" />
+      <button class="hotspot back-hotspot" onclick="goTo(4)" aria-label="Back"></button>
+      <button class="hotspot next-hotspot" onclick="goTo(6)" aria-label="Next page"></button>
+    </section>
+
+    <!-- Slide 6 (your approved 5-photo collage) -->
+    <section class="slide" id="slide-6">
+      <img src="slide6.png" alt="The Art of You" />
+      <button class="hotspot back-hotspot" onclick="goTo(5)" aria-label="Back"></button>
+      <button class="hotspot next-hotspot" onclick="goTo(7)" aria-label="Next page"></button>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" id="slide-7">
+      <img src="slide7.png" alt="The Best Choice" />
+      <button class="hotspot back-hotspot" onclick="goTo(6)" aria-label="Back"></button>
+      <button class="hotspot next-hotspot" onclick="goTo(8)" aria-label="Next page"></button>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" id="slide-8">
+      <img src="slide8.png" alt="The Promise" />
+      <button class="hotspot restart-hotspot" onclick="goTo(1)" aria-label="Read again"></button>
+    </section>
+  </div>
+
+  <script>
+    let current = 1;
+    const total = 8;
+
+    function goTo(n) {
+      if (n < 1 || n > total) return;
+      document.getElementById("slide-" + current).classList.remove("active");
+      current = n;
+      document.getElementById("slide-" + current).classList.add("active");
+    }
+
+    // Optional keyboard arrow support
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goTo(current < total ? current + 1 : 1);
+      if (e.key === "ArrowLeft") goTo(current > 1 ? current - 1 : 1);
+    });
+  </script>
+</body>
+</html>

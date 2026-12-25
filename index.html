@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To My Queen — Single Slides</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1a1411;
+      color: #fbf6ee;
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 14px;
+    }
+    .slide-box {
+      width: min(94vw, 860px);
+      aspect-ratio: 3 / 2;
+      background: #fbf6ee;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+    }
+    .slide-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    button {
+      background: #fbf6ee;
+      color: #241913;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #efe2cd; }
+    #label { font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="slide-box">
+    <img id="img" src="01_cover.png" alt="Slide 1" />
+  </div>
+  <div class="bar">
+    <button type="button" onclick="prev()">← Prev</button>
+    <span id="label">1 / 8 — Cover</span>
+    <button type="button" onclick="next()">Next →</button>
+  </div>
+  <script>
+    const deck = [
+      { src: "01_cover.png", title: "Cover" },
+      { src: "02_letter_opens.png", title: "Letter Opens" },
+      { src: "03_deep_eyes.png", title: "Deep Eyes" },
+      { src: "04_smile_and_presence.png", title: "Your Smile & Presence" },
+      { src: "05_our_dream.png", title: "Our Dream" },
+      { src: "06_the_art_of_you.png", title: "The Art of You" },
+      { src: "07_the_best_choice.png", title: "The Best Choice" },
+      { src: "08_the_promise.png", title: "The Promise" }
+    ];
+    let i = 0;
+    function show() {
+      document.getElementById("img").src = deck[i].src;
+      document.getElementById("img").alt = deck[i].title;
+      document.getElementById("label").textContent = (i + 1) + " / " + deck[i].title;
+    }
+    function next() { i = (i + 1) % deck.length; show(); }
+    function prev() { i = (i - 1 + deck.length) % deck.length; show(); }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    });
+  </script>
+</body>
+</html>
